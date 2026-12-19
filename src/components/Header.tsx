@@ -7,7 +7,7 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { to: "/", label: "Daily", end: true },
+  { to: "/", label: "Board", end: true },
   { to: "/categories", label: "Categories", end: false },
   { to: "/about", label: "About", end: false },
   { to: "/rules", label: "Rules", end: false },
@@ -42,7 +42,11 @@ export function Header({ onSearchClick }: HeaderProps) {
       <div className="site-header__inner">
         <Link to="/" className="brand" aria-label="CloutBoard home">
           <span className="brand__mark" aria-hidden="true">
-            #
+            <svg width="30" height="30" viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill="currentColor" />
+              <path d="M16 8 L17.5 14.5 L24 16 L17.5 17.5 L16 24 L14.5 17.5 L8 16 L14.5 14.5 Z" fill="#071722" />
+            </svg>
           </span>
           <span className="brand__word">
             Clout<span>Board</span>

@@ -68,7 +68,7 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
     <section className="hero" aria-labelledby="hero-title">
       <p className="hero__eyebrow">Public ranking for Instagram &amp; YouTube creators</p>
       <h1 id="hero-title" className="hero__title">
-        {mode === "today" ? "Claim today's #1 for" : "Claim the all-time #1 for"}
+        {mode === "today" ? "Take the top of today's chart for" : "Take the all-time top spot for"}
       </h1>
 
       <div className="amount" role="group" aria-label="Amount to claim, in dollars">
@@ -135,7 +135,7 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
           <label>
             <span className="sr-only">Category</span>
             <select className="field" value={category} onChange={(e) => setCategory(e.target.value as Category | "")}>
-              <option value="">Choose a category</option>
+              <option value="">Category</option>
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>
                   {c}
@@ -144,7 +144,7 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
             </select>
           </label>
           <button type="submit" className="btn btn--primary" disabled={submitting}>
-            {submitting && !IS_DEMO ? "Opening checkout…" : "Claim rank"}
+            {submitting && !IS_DEMO ? "Opening checkout…" : "Raise my flag"}
           </button>
         </div>
       </form>
@@ -155,7 +155,7 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
         </p>
       ) : (
         <p className="hero__preview" aria-live="polite">
-          That amount would place you at <strong>#{previewRank}</strong> {period}.
+          That amount puts your flag at <strong>#{previewRank}</strong> {period}.
         </p>
       )}
     </section>

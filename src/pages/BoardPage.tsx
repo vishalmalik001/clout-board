@@ -126,7 +126,7 @@ export function BoardPage() {
           <section aria-labelledby="board-title">
             <div className="section-head">
               <h2 id="board-title" className="section-title">
-                {mode === "today" ? "Today's leaderboard" : "All-time leaderboard"}
+                {mode === "today" ? "Today's chart" : "All-time chart"}
               </h2>
               <span className="section-meta">
                 {board.creators.length} {board.creators.length === 1 ? "creator" : "creators"}

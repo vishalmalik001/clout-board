@@ -8,7 +8,7 @@ export function NotFoundPage() {
     <main id="main" className="page">
       <EmptyState
         as="h1"
-        title="We couldn't find that page"
+        title="This page is off the chart"
         description="The link may be wrong or the page may have moved."
         action={
           <Link to="/" className="btn btn--primary">
