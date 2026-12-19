@@ -20,7 +20,7 @@
   "vars": {
     "SUPABASE_URL": "https://ymiagbksopwkvcxetbtf.supabase.co",
     "DODO_ENVIRONMENT": "test_mode",
-    "DODO_PRODUCT_ID": "",
+    "DODO_PRODUCT_ID": "pdt_0NuQlkqjfTawh1XJfiDyQ",
     "PUBLIC_ORIGIN": "https://cloutboard.cloutboard-vm.workers.dev",
     "VISITOR_DISPLAY_MIN": "100"
   }
