@@ -2,6 +2,7 @@
   // One Worker serves the built React app (../dist) and the API under /api/*.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cloutboard",
+  "account_id": "9fdc595e361cd72400ab5f1c97a42f63",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
@@ -17,10 +18,10 @@
   "observability": { "enabled": true },
   // Non-secret settings. Fill these in before deploying. Secrets are set with `npx wrangler secret put NAME`.
   "vars": {
-    "SUPABASE_URL": "",
+    "SUPABASE_URL": "https://ymiagbksopwkvcxetbtf.supabase.co",
     "DODO_ENVIRONMENT": "test_mode",
     "DODO_PRODUCT_ID": "",
-    "PUBLIC_ORIGIN": "",
+    "PUBLIC_ORIGIN": "https://cloutboard.cloutboard-vm.workers.dev",
     "VISITOR_DISPLAY_MIN": "100"
   }
 }
