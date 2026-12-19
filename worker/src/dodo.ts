@@ -23,6 +23,10 @@ export function dodoClient(baseUrl: string, apiKey: string, productId: string, f
         headers,
         body: JSON.stringify({
           product_cart: [{ product_id: productId, quantity: 1, amount: amountCents }],
+          // Bids are priced and credited in USD: fix the currency and hide the switcher, so the paid amount
+          // can be matched exactly against the order (see paidAmountMatches).
+          billing_currency: "USD",
+          feature_flags: { allow_currency_selection: false },
           return_url: returnUrl,
           metadata: { order_id: orderId },
         }),
