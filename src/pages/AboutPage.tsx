@@ -37,7 +37,9 @@ export function AboutPage() {
         <div className="stat-grid">
           <StatTile value={stats ? stats.creatorsListed.toLocaleString("en-US") : "–"} label="Creators listed" />
           <StatTile value={stats ? formatCurrency(stats.totalClaimed) : "–"} label="Total claimed (demo)" />
-          <StatTile value={stats ? stats.visitors.toLocaleString("en-US") : "–"} label="Visitors (demo)" />
+          {(stats === null || stats.visitors !== null) && (
+            <StatTile value={stats?.visitors != null ? stats.visitors.toLocaleString("en-US") : "–"} label="Visitors (demo)" />
+          )}
         </div>
         <p>Nothing here charges real money yet, and data is stored only in your browser.</p>
       </div>

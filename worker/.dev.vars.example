@@ -1,0 +1,9 @@
+# Local secrets for `wrangler dev`. Copy to .dev.vars (git-ignored) and fill in TEST-mode values.
+# Production values are set with `npx wrangler secret put NAME`, never in a file.
+SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+SUPABASE_SECRET_KEY=
+DODO_PRODUCT_ID=pdt_
+DODO_API_KEY=
+DODO_WEBHOOK_SECRET=whsec_
+PUBLIC_ORIGIN=http://localhost:5173
+VISITOR_SALT=any-long-random-string

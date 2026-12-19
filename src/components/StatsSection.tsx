@@ -34,7 +34,9 @@ export function StatsSection({ refreshKey, onReset }: StatsSectionProps) {
       <div className="stat-grid">
         <StatTile value={stats ? stats.creatorsListed.toLocaleString("en-US") : "–"} label="Creators listed" />
         <StatTile value={stats ? formatCurrency(stats.totalClaimed) : "–"} label="Total claimed (demo)" />
-        <StatTile value={stats ? stats.visitors.toLocaleString("en-US") : "–"} label="Visitors (demo)" />
+        {(stats === null || stats.visitors !== null) && (
+          <StatTile value={stats?.visitors != null ? stats.visitors.toLocaleString("en-US") : "–"} label="Visitors (demo)" />
+        )}
       </div>
       {onReset && (
         <button type="button" className="link-btn stats__reset" onClick={onReset}>

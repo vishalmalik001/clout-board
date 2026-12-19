@@ -25,9 +25,10 @@ export interface CreatorProfile {
   categoryRank: number;
 }
 
-/** Demo-only aggregate numbers. Every field is an explicit placeholder. */
+/** Aggregate numbers. In the mock they are demo placeholders; from the API they are real. */
 export interface LeaderboardStats {
-  visitors: number;
+  /** Unique visitors (summed per day). null = not shown (the API hides it below a minimum). */
+  visitors: number | null;
   totalClaimed: number;
   creatorsListed: number;
 }

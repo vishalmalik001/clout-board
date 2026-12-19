@@ -8,7 +8,7 @@
 -- the paid amount to the listing (all-time) and to the UTC-date period (Today) in one transaction.
 -- Daily periods are never deleted: "Today" is simply the rows for the current UTC date.
 
-create extension if not exists pgcrypto;
+-- gen_random_uuid() is built into Postgres 13+; no extension needed.
 
 -- ---------------------------------------------------------------------------------------------------------------
 -- Listings

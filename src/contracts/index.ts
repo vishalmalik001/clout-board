@@ -33,6 +33,9 @@ export const ENDPOINTS = {
   categories: "/categories",
   activity: "/activity",
   stats: "/stats",
+  checkout: "/checkout",
+  order: (orderId: string) => `/orders/${encodeURIComponent(orderId)}`,
+  visit: "/visit",
 } as const;
 
 // ---- Public reads (GET) ------------------------------------------------------
@@ -87,4 +90,25 @@ export interface BidRequest {
 }
 export interface BidResponse {
   creator: Creator;
+}
+
+// ---- Payments (live API only; the mock applies claims and bids immediately) ----
+
+/** POST /checkout: validate a claim or bid, record a pending order and start a Dodo Payments checkout. */
+export type CheckoutRequest = ({ kind: "claim" } & ClaimRequest) | ({ kind: "bid" } & BidRequest);
+
+export interface CheckoutResponse {
+  orderId: string;
+  /** Hosted checkout page to send the browser to. */
+  checkoutUrl: string;
+  /** Whole dollars the customer will pay (before any tax Dodo adds). */
+  chargedAmount: number;
+}
+
+/** GET /orders/:orderId: polled by the checkout return page until the webhook has been processed. */
+export type OrderStatus = "pending" | "paid" | "failed" | "review";
+export interface OrderStatusResponse {
+  status: OrderStatus;
+  /** The credited listing, once paid. */
+  creatorId: string | null;
 }
