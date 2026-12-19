@@ -100,7 +100,7 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
             min={MIN_BID}
             step={1}
             value={amountText}
-            style={{ width: `${Math.max(String(amountText).length, 2) + 0.5}ch` }}
+            style={{ width: `${Math.max(String(amountText).length, 1) + 0.2}ch` }}
             onChange={(e) => setAmountText(e.target.value)}
             onBlur={() => setAmountText(String(amount))}
           />
