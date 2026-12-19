@@ -1,5 +1,5 @@
 import type { ActivityEntry, Category, CategoryStats, CreatorProfile, LeaderboardStats, RankMode, RankedCreator } from "../types";
-import type { BidRequest, BidResponse, ClaimRequest, ClaimResponse } from "../contracts";
+import type { BidRequest, BidResponse, CheckoutRequest, CheckoutResponse, ClaimRequest, ClaimResponse, OrderStatusResponse } from "../contracts";
 
 /**
  * The only surface the UI uses to read or change data. Hooks and components
@@ -13,8 +13,16 @@ export interface ApiClient {
   /** Resolves null when no creator matches (HTTP: a 404). */
   getCreator(idOrHandle: string): Promise<CreatorProfile | null>;
   searchCreators(query: string): Promise<RankedCreator[]>;
-  createClaim(input: ClaimRequest): Promise<ClaimResponse>;
-  createBid(input: BidRequest): Promise<BidResponse>;
+  /** Demo (mock) only: applies a claim instantly. The live API takes payment first (see checkout). */
+  createClaim?(input: ClaimRequest): Promise<ClaimResponse>;
+  /** Demo (mock) only: applies a bid instantly. */
+  createBid?(input: BidRequest): Promise<BidResponse>;
+  /** Live API only: validates and prices a claim or bid, then returns a hosted checkout URL. */
+  checkout?(input: CheckoutRequest): Promise<CheckoutResponse>;
+  /** Live API only: the state of an order after checkout. */
+  getOrder?(orderId: string): Promise<OrderStatusResponse>;
+  /** Live API only: counts this visitor (once per day server-side). */
+  recordVisit?(): Promise<void>;
   getCategoryStats(): Promise<CategoryStats[]>;
   getActivity(limit?: number): Promise<ActivityEntry[]>;
   getStats(): Promise<LeaderboardStats>;

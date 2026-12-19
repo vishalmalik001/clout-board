@@ -1,5 +1,6 @@
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { MIN_BID, MIN_OUTBID_INCREMENT } from "../domain/rules";
+import { IS_DEMO, MODE_NOTICE } from "../siteMode";
 
 export function RulesPage() {
   useDocumentTitle("Rules");
@@ -28,9 +29,24 @@ export function RulesPage() {
         </ul>
         <h2>After you pay</h2>
         <ul>
-          <li>Your listing is public immediately.</li>
-          <li>A completed payment is what claims the rank. Payments are not refundable.</li>
-          <li>This demo build processes no real payments.</li>
+          {IS_DEMO ? (
+            <>
+              <li>Your listing is public immediately.</li>
+              <li>A completed payment is what claims the rank. Payments are not refundable.</li>
+              <li>This demo build processes no real payments.</li>
+            </>
+          ) : (
+            <>
+              <li>Your listing updates as soon as the payment is confirmed, usually within seconds.</li>
+              <li>
+                What you pay is added to the listing in full. If someone else pays while you are at checkout, your payment
+                still counts, but your final rank can be lower than the one you aimed for.
+              </li>
+              <li>A completed payment is what claims the rank. Payments are not refundable.</li>
+              <li>CloutBoard does not verify that a listing is run by the creator.</li>
+              {MODE_NOTICE && <li>{MODE_NOTICE.text}</li>}
+            </>
+          )}
         </ul>
       </div>
     </main>

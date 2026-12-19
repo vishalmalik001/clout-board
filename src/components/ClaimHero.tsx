@@ -4,6 +4,7 @@ import type { Category, Platform, RankedCreator, RankMode } from "../types";
 import type { ClaimRequest } from "../contracts";
 import { CATEGORIES } from "../domain/categories";
 import { MIN_BID, MIN_OUTBID_INCREMENT } from "../domain/rules";
+import { IS_DEMO } from "../siteMode";
 
 const PLATFORMS: Platform[] = ["YouTube", "Instagram"];
 
@@ -143,7 +144,7 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
             </select>
           </label>
           <button type="submit" className="btn btn--primary" disabled={submitting}>
-            Claim rank
+            {submitting && !IS_DEMO ? "Opening checkout…" : "Claim rank"}
           </button>
         </div>
       </form>

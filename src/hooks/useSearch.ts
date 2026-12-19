@@ -19,9 +19,14 @@ export function useSearch(): UseSearchResult {
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    void api.searchCreators(query).then((hits) => {
-      if (!cancelled) setResults(hits);
-    });
+    api
+      .searchCreators(query)
+      .then((hits) => {
+        if (!cancelled) setResults(hits);
+      })
+      .catch(() => {
+        if (!cancelled) setResults([]);
+      });
     return () => {
       cancelled = true;
     };

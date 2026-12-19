@@ -1,5 +1,8 @@
 # Security
 
+> **Outdated (December 2026):** this document describes the earlier Durable Objects/D1 plan. The current design is
+> Cloudflare Worker + Supabase Postgres + Dodo Payments; see README.md. A rewrite is pending.
+
 **This application is not production-secure.** It is a client-only demo. This document records the current posture and what must exist first.
 
 ## Current posture (demo)

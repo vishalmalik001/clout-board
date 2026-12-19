@@ -4,6 +4,7 @@ import type { RankedCreator, RankMode } from "../types";
 import { MIN_OUTBID_INCREMENT } from "../domain/rules";
 import { useDialog } from "../hooks/useDialog";
 import { formatCurrency } from "../utils/format";
+import { SITE_MODE } from "../siteMode";
 
 interface BidModalProps {
   creator: RankedCreator | null;
@@ -106,7 +107,18 @@ export function BidModal({ creator, mode, onCancel, onConfirm }: BidModalProps) 
           )}
 
           <p className="sheet__demo">
-            <strong>Demo mode.</strong> No real payment will be charged, and your bid is applied to this listing.
+            {SITE_MODE === "demo" ? (
+              <>
+                <strong>Demo mode.</strong> No real payment will be charged, and your bid is applied to this listing.
+              </>
+            ) : (
+              <>
+                {SITE_MODE === "test" && <strong>Test mode. </strong>}
+                You pay the difference,{" "}
+                <strong>{formatCurrency(Math.max(Math.floor(Number(amountText)) - creator.value, 0) || 0)}</strong>, at
+                secure checkout. It is added to this listing once the payment is confirmed.
+              </>
+            )}
           </p>
 
           <div className="sheet__actions">
@@ -114,7 +126,7 @@ export function BidModal({ creator, mode, onCancel, onConfirm }: BidModalProps) 
               Cancel
             </button>
             <button type="submit" className="btn btn--primary" disabled={submitting}>
-              Outbid
+              {SITE_MODE === "demo" ? "Outbid" : submitting ? "Opening checkout…" : "Continue to payment"}
             </button>
           </div>
         </form>

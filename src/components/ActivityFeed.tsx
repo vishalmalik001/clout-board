@@ -26,12 +26,20 @@ function describe(entry: ActivityEntry) {
 
 export function ActivityFeed({ refreshKey }: { refreshKey: number }) {
   const [items, setItems] = useState<ActivityEntry[]>([]);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    void api.getActivity(5).then((list) => {
-      if (!cancelled) setItems(list);
-    });
+    api
+      .getActivity(5)
+      .then((list) => {
+        if (cancelled) return;
+        setItems(list);
+        setFailed(false);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -44,7 +52,9 @@ export function ActivityFeed({ refreshKey }: { refreshKey: number }) {
           Latest activity
         </h2>
       </div>
-      {items.length === 0 ? (
+      {failed ? (
+        <EmptyState compact title="Activity is unavailable right now" />
+      ) : items.length === 0 ? (
         <EmptyState compact title="No activity yet" />
       ) : (
         <ul className="feed">

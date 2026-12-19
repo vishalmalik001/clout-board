@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { MODE_NOTICE } from "../siteMode";
 
 interface HeaderProps {
   onSearchClick: () => void;
@@ -66,10 +67,12 @@ export function Header({ onSearchClick }: HeaderProps) {
               /
             </span>
           </button>
-          <span className="status" title="Demo build: no real payments are processed">
-            <span className="status__dot" aria-hidden="true" />
-            Demo mode
-          </span>
+          {MODE_NOTICE && (
+            <span className="status" title={MODE_NOTICE.text}>
+              <span className="status__dot" aria-hidden="true" />
+              {MODE_NOTICE.label}
+            </span>
+          )}
           <button
             type="button"
             ref={menuButtonRef}
@@ -92,7 +95,7 @@ export function Header({ onSearchClick }: HeaderProps) {
             {item.label}
           </NavLink>
         ))}
-        <p className="mobile-nav__note">Demo build: no real payments are processed.</p>
+        {MODE_NOTICE && <p className="mobile-nav__note">{MODE_NOTICE.text}</p>}
       </nav>
     </header>
   );

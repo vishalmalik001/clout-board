@@ -2,67 +2,74 @@
 
 A public leaderboard where Instagram and YouTube creators pay to rank. Higher amount, higher rank.
 
-> **This is a demo.** It processes **no real payments**, does **not verify** that a handle belongs to the person claiming it,
-> and has **no backend**: all data lives in your browser's `localStorage`. Visitor figures are static placeholders.
-> Nothing in it is production-ready. See [SECURITY.md](SECURITY.md).
+**Status:** pre-launch. Payments run through Dodo Payments in **test mode** (test cards only, no real money).
+CloutBoard does **not verify** that a listing is run by the creator. See [SECURITY.md](SECURITY.md) before going live.
+
+## How it fits together
+
+```
+Browser (React + Vite)  ──same-origin /api/*──>  Cloudflare Worker (worker/)  ──RPC──>  Supabase Postgres
+        │                                                │                                (supabase/migrations)
+        └── redirect to hosted checkout ──> Dodo Payments ──signed webhook──> /api/webhooks/dodo
+```
+
+- **Frontend** (`src/`): React 18, TypeScript, Vite. The URL holds board mode and category.
+- **Worker** (`worker/`): validates every request, prices claims/bids with the shared rules in `src/domain`,
+  creates checkouts, verifies Dodo webhooks, serves the built site from `dist/`.
+- **Database** (`supabase/`): the authoritative store. Every table has RLS on and is closed to browser keys;
+  only the Worker's secret key can call the functions. A bid exists only after a verified payment.
 
 ## Requirements
 
-- Node.js 20.19+ (React Router 7 and Vite 6 need Node 20+) and npm
+- Node.js 20.19+ (`.nvmrc`) and npm
 
-## Commands
+## Run it locally
 
 ```bash
-npm install          # install dependencies
-npm run dev          # Vite dev server with hot reload
-npm run typecheck    # tsc --noEmit (strict)
-npm run lint         # ESLint
-npm run build        # tsc -b && vite build -> dist/
-npm run preview      # serve the production build locally
+npm ci                 # frontend dependencies
+npm run dev            # demo mode: in-browser mock data, no backend, nothing charged
+npm run typecheck
+npm run lint
+npm run build          # production build (http mode, see .env.production) -> dist/
 ```
 
-Run `npm run` with no arguments to list every script, or read the `scripts` block in `package.json`.
-There is no automated test suite yet.
+Demo mode stores data in localStorage (`cloutboard.creators.v2`); "Reset demo data" restores the sample creators.
 
-## Which API is active locally?
+### Against the real API (local Worker)
 
-By default the app uses the **mock API** (`src/api/mock`): no network requests are made.
-`VITE_API_MODE=http` (see `.env.example`) switches to the HTTP client, which calls same-origin `/api/*`.
-**No server implements `/api/*` yet**, so http mode shows error states. There is no silent fallback between the two.
-Configuration is validated once at startup (`src/config.ts`); an invalid value throws a clear error.
-
-## Demo behaviour
-
-- Data is stored under the localStorage key `cloutboard.creators.v2`. "Reset demo data" (bottom of the board) restores the seed.
-- Rules in force: a new listing costs at least $5; outbidding costs at least $5 more than the current amount on the board you're
-  viewing; equal amounts keep the earlier listing higher; Today lists only creators with a bid today.
-- The Today board does not reset at midnight in this demo. That is a production rule, described in the Rules page and `ARCHITECTURE.md`.
-- The board mode and category live in the URL (`?mode=all`, `?category=Gaming`); the default is Today.
-
-## Project structure
-
-```
-src/
-  components/   presentation only
-  pages/        route-level screens
-  hooks/        UI state (useLeaderboard, useSearch, ...)
-  api/          ApiClient interface, mock implementation, opt-in HTTP client
-  contracts/    request/response types, endpoint paths, error model (shared with a future Worker)
-  domain/       pure rules: ranking, bid/claim validation, handle normalization
-  types/        shared data types
-  config.ts     validated public configuration
-  utils/        formatting helpers
+```bash
+cd worker
+npm ci
+cp .dev.vars.example .dev.vars   # fill in TEST-mode values; never commit .dev.vars
+npm test                         # 55 tests: in-process Postgres with the real migrations
+npm run dev                      # Worker on http://127.0.0.1:8787 (serves ../dist and /api)
+# in another terminal, from the repo root:
+VITE_API_MODE=http npm run dev   # Vite proxies /api to the Worker
 ```
 
-## Documentation
+### Database
 
-- [ARCHITECTURE.md](ARCHITECTURE.md): current vs target architecture, data ownership, planned Cloudflare design
-- [API.md](API.md): operations, contracts, error envelope, planned `/api/*` mapping (and what is *not* implemented)
-- [SECURITY.md](SECURITY.md): current posture, threat model, gaps to close before production
+```bash
+npx supabase db push --remote    # apply supabase/migrations to the linked project
+```
+`supabase/seed.sql` holds made-up demo creators for local databases only; it is never pushed.
+Tests: `supabase/tests/` (run against a throwaway Postgres).
 
-## Future Cloudflare direction (not implemented)
+## Configuration
 
-Planned: Workers for the API, SQLite-backed Durable Objects for serialized bidding, D1 for relational data, Cloudflare DNS/CDN/WAF/rate limiting,
-deployed with Wrangler from CI. Local development will use `wrangler dev` with **local** simulated bindings; **remote** resources
-are only touched when explicitly requested. No `wrangler.toml`, Worker, or bindings exist in this repository yet, because none can be
-validated until the backend phase. No Cloudflare account or credentials are needed to work on this project today.
+| Where | Name | Notes |
+|---|---|---|
+| `.env.production` (public) | `VITE_API_MODE=http`, `VITE_PAYMENTS=test\|live` | Ends up in the browser bundle. No secrets. |
+| `worker/wrangler.jsonc` `vars` | `SUPABASE_URL`, `DODO_ENVIRONMENT`, `DODO_PRODUCT_ID`, `PUBLIC_ORIGIN`, `VISITOR_DISPLAY_MIN` | Non-secret. |
+| Worker secrets (`npx wrangler secret put NAME`) | `SUPABASE_SECRET_KEY`, `DODO_API_KEY`, `DODO_WEBHOOK_SECRET`, `VISITOR_SALT` | Never in files, chat or git. |
+
+## Rules in force
+
+A new listing costs at least $5; outbidding costs at least $5 more than the current amount on the board you're viewing;
+equal amounts keep the earlier listing higher; Today lists listings credited on the current UTC date; payments are capped
+at $10,000 each. Visitors are counted once per device per day (salted hash, no IP stored) and shown from 100 up.
+
+## Docs
+
+`ARCHITECTURE.md`, `API.md` and `SECURITY.md` were written for the earlier Durable Objects/D1 plan and are being
+rewritten for the Supabase + Worker design; where they disagree with this README, this README is current.

@@ -10,13 +10,18 @@ import { DEFAULT_API_BASE } from "./contracts";
  *
  *   VITE_API_MODE  "mock" (default) | "http"
  *   VITE_API_BASE  API path prefix for http mode, same-origin, default "/api"
+ *   VITE_PAYMENTS  "test" (default) | "live": what the UI tells visitors about payments in http mode
  */
 
 export type ApiMode = "mock" | "http";
 
+export type PaymentsMode = "test" | "live";
+
 export interface AppConfig {
   apiMode: ApiMode;
   apiBase: string;
+  /** Only meaningful in http mode: "test" while Dodo Payments is in test mode, "live" once real money is charged. */
+  payments: PaymentsMode;
 }
 
 export function parseConfig(env: Record<string, string | undefined>): AppConfig {
@@ -29,7 +34,11 @@ export function parseConfig(env: Record<string, string | undefined>): AppConfig 
   if (!rawBase.startsWith("/") || rawBase.startsWith("//")) {
     throw new Error(`Invalid VITE_API_BASE "${rawBase}". It must be a same-origin path such as "/api".`);
   }
-  return { apiMode: rawMode, apiBase: rawBase.replace(/\/+$/, "") };
+  const rawPayments = env.VITE_PAYMENTS?.trim() || "test";
+  if (rawPayments !== "test" && rawPayments !== "live") {
+    throw new Error(`Invalid VITE_PAYMENTS "${rawPayments}". Use "test" or "live".`);
+  }
+  return { apiMode: rawMode, apiBase: rawBase.replace(/\/+$/, ""), payments: rawPayments };
 }
 
 export const config: AppConfig = parseConfig((import.meta.env ?? {}) as Record<string, string | undefined>);

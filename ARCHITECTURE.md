@@ -1,5 +1,8 @@
 # Architecture
 
+> **Outdated (December 2026):** this document describes the earlier Durable Objects/D1 plan. The current design is
+> Cloudflare Worker + Supabase Postgres + Dodo Payments; see README.md. A rewrite is pending.
+
 ## 1. Current architecture (what actually exists)
 
 A React 18 + TypeScript + Vite single-page app. There is **no backend**. The "API" is an in-browser mock that keeps all state in

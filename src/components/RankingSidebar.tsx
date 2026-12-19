@@ -15,12 +15,20 @@ interface RankingSidebarProps {
 
 export function RankingSidebar({ otherMode, refreshKey, onViewAll }: RankingSidebarProps) {
   const [items, setItems] = useState<RankedCreator[]>([]);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    void api.getLeaderboard(otherMode, "All").then((list) => {
-      if (!cancelled) setItems(list.slice(0, 6));
-    });
+    api
+      .getLeaderboard(otherMode, "All")
+      .then((list) => {
+        if (cancelled) return;
+        setItems(list.slice(0, 6));
+        setFailed(false);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -38,7 +46,9 @@ export function RankingSidebar({ otherMode, refreshKey, onViewAll }: RankingSide
           View all
         </button>
       </div>
-      {items.length === 0 ? (
+      {failed ? (
+        <EmptyState compact title="This ranking is unavailable right now" />
+      ) : items.length === 0 ? (
         <EmptyState compact title="No claims today yet" description="Be the first creator to claim #1." />
       ) : (
         <ol className="side-list">

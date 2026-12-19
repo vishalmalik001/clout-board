@@ -9,11 +9,14 @@ import { AboutPage } from "./pages/AboutPage";
 import { RulesPage } from "./pages/RulesPage";
 import { CreatorProfilePage } from "./pages/CreatorProfilePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { CheckoutReturnPage } from "./pages/CheckoutReturnPage";
+import { useVisitPing } from "./hooks/useVisitPing";
 import { useSearch } from "./hooks/useSearch";
 
 function AppShell() {
   const { open, query, setQuery, results, openSearch, closeSearch } = useSearch();
   const { pathname } = useLocation();
+  useVisitPing();
 
   // Start each page at the top (but not when only filters in the query string change).
   useEffect(() => {
@@ -46,6 +49,7 @@ function AppShell() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/rules" element={<RulesPage />} />
         <Route path="/c/:id" element={<CreatorProfilePage />} />
+        <Route path="/checkout/return" element={<CheckoutReturnPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />

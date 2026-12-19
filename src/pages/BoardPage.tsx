@@ -6,6 +6,7 @@ import { useLeaderboard } from "../hooks/useLeaderboard";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { api } from "../api";
 import { formatCurrency } from "../utils/format";
+import { IS_DEMO } from "../siteMode";
 import { LeaderboardTabs } from "../components/LeaderboardTabs";
 import { ClaimHero } from "../components/ClaimHero";
 import { CategoryNav } from "../components/CategoryNav";
@@ -38,9 +39,14 @@ export function BoardPage() {
   // Unfiltered ranking for the active mode: drives the hero amount and rank preview.
   useEffect(() => {
     let cancelled = false;
-    void api.getLeaderboard(mode, "All").then((list) => {
-      if (!cancelled) setOverall(list);
-    });
+    api
+      .getLeaderboard(mode, "All")
+      .then((list) => {
+        if (!cancelled) setOverall(list);
+      })
+      .catch(() => {
+        // The main board shows the error state; the hero just keeps its previous suggestion.
+      });
     return () => {
       cancelled = true;
     };
@@ -80,19 +86,22 @@ export function BoardPage() {
 
   async function handleClaim(input: Parameters<typeof board.claim>[0]) {
     const result = await board.claim(input);
+    if (!result) return; // on the way to checkout
+    const suffix = IS_DEMO ? " (demo)" : "";
     afterChange(
       result.creator.id,
       result.created
-        ? `${result.creator.handle} entered the board at ${formatCurrency(result.chargedAmount)} (demo)`
-        : `${result.creator.handle} raised by ${formatCurrency(result.chargedAmount)} (demo)`,
+        ? `${result.creator.handle} entered the board at ${formatCurrency(result.chargedAmount)}${suffix}`
+        : `${result.creator.handle} raised by ${formatCurrency(result.chargedAmount)}${suffix}`,
     );
   }
 
   async function handleOutbid(id: string, amount: number) {
     const target = bidTarget;
-    await board.outbid(id, amount);
+    const applied = await board.outbid(id, amount);
+    if (!applied) return; // on the way to checkout
     setBidTarget(null);
-    afterChange(id, `${target?.handle ?? "Listing"} now at ${formatCurrency(amount)} (demo)`);
+    afterChange(id, `${target?.handle ?? "Listing"} now at ${formatCurrency(amount)}${IS_DEMO ? " (demo)" : ""}`);
   }
 
   async function handleReset() {

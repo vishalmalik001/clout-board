@@ -28,8 +28,6 @@ export const ENDPOINTS = {
   leaderboard: "/leaderboard",
   creator: (idOrHandle: string) => `/creators/${encodeURIComponent(idOrHandle)}`,
   search: "/search",
-  claims: "/claims",
-  bids: "/bids",
   categories: "/categories",
   activity: "/activity",
   stats: "/stats",
@@ -67,7 +65,7 @@ export interface StatsResponse {
 
 // ---- Mutations (POST) --------------------------------------------------------
 
-/** POST /claims: create a listing, or raise an existing one. */
+/** Claim: create a listing, or raise an existing one. Mock: createClaim. Live: POST /checkout with kind "claim". */
 export interface ClaimRequest {
   handle: string;
   platform: Platform;
@@ -82,7 +80,7 @@ export interface ClaimResponse {
   created: boolean;
 }
 
-/** POST /bids: raise an existing listing. */
+/** Bid: raise an existing listing. Mock: createBid. Live: POST /checkout with kind "bid". */
 export interface BidRequest {
   creatorId: string;
   amount: number;

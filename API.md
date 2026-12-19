@@ -1,5 +1,8 @@
 # API
 
+> **Outdated (December 2026):** this document describes the earlier Durable Objects/D1 plan. The current design is
+> Cloudflare Worker + Supabase Postgres + Dodo Payments; see README.md. A rewrite is pending.
+
 **Status: contracts only.** No server implements these endpoints. The in-browser mock client (`src/api/mock`) implements the
 operations; the HTTP client (`src/api/http`) is written against the planned `/api/*` contract but has only been exercised against a
 throwaway local stub, never a real API. Types live in `src/contracts`.

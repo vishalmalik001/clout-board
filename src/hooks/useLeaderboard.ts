@@ -2,14 +2,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Category, RankMode, RankedCreator } from "../types";
 import type { ClaimRequest, ClaimResponse } from "../contracts";
 import { api } from "../api";
+import { purchaseBid, purchaseClaim } from "./purchase";
 
 export interface UseLeaderboardResult {
   creators: RankedCreator[];
   loading: boolean;
   error: string | null;
   refresh: () => Promise<void>;
-  claim: (input: Omit<ClaimRequest, "mode">) => Promise<ClaimResponse>;
-  outbid: (id: string, amount: number) => Promise<void>;
+  /** Resolves null when the visitor is being sent to checkout. */
+  claim: (input: Omit<ClaimRequest, "mode">) => Promise<ClaimResponse | null>;
+  /** Resolves false when the visitor is being sent to checkout. */
+  outbid: (id: string, amount: number) => Promise<boolean>;
   /** Undefined when the active API client has no demo data to reset (i.e. not the mock). */
   resetDemo: (() => Promise<void>) | undefined;
 }
@@ -47,17 +50,20 @@ export function useLeaderboard(mode: RankMode, category: Category | "All"): UseL
 
   const claim = useCallback(
     async (input: Omit<ClaimRequest, "mode">) => {
-      const result = await api.createClaim({ ...input, mode });
+      const outcome = await purchaseClaim({ ...input, mode });
+      if (outcome.status === "redirecting") return null;
       await refresh();
-      return result;
+      return outcome.result;
     },
     [mode, refresh],
   );
 
   const outbid = useCallback(
     async (id: string, amount: number) => {
-      await api.createBid({ creatorId: id, amount, mode });
+      const outcome = await purchaseBid({ creatorId: id, amount, mode });
+      if (outcome.status === "redirecting") return false;
       await refresh();
+      return true;
     },
     [mode, refresh],
   );

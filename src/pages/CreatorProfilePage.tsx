@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { CreatorProfile, RankedCreator } from "../types";
 import { api } from "../api";
+import { purchaseBid } from "../hooks/purchase";
+import { IS_DEMO } from "../siteMode";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { Avatar } from "../components/Avatar";
 import { BidModal } from "../components/BidModal";
@@ -13,7 +15,7 @@ import { Toast } from "../components/Toast";
 import type { ToastMessage } from "../components/Toast";
 import { audienceLabel, formatAgo, formatCurrency } from "../utils/format";
 
-/** Creator profile (mock data only; no external YouTube/Instagram APIs). */
+/** Creator profile. No external YouTube/Instagram APIs are used. */
 export function CreatorProfilePage() {
   const { id } = useParams<{ id: string }>();
   const [profile, setProfile] = useState<CreatorProfile | null>(null);
@@ -94,10 +96,11 @@ export function CreatorProfilePage() {
 
   const { creator, allTimeRank, todayRank, categoryRank } = profile;
   async function confirmBid(creatorId: string, amount: number) {
-    await api.createBid({ creatorId, amount, mode: "all" });
+    const outcome = await purchaseBid({ creatorId, amount, mode: "all" });
+    if (outcome.status === "redirecting") return;
     setBidOpen(false);
     await load();
-    setToast({ id: Date.now(), text: `${creator.handle} now at ${formatCurrency(amount)} (demo)` });
+    setToast({ id: Date.now(), text: `${creator.handle} now at ${formatCurrency(amount)}${IS_DEMO ? " (demo)" : ""}` });
   }
 
   return (
@@ -136,7 +139,11 @@ export function CreatorProfilePage() {
           See {creator.category} leaderboard
         </Link>
       </div>
-      <p className="profile__note">Demo data. No real payment is charged and no Instagram or YouTube data is fetched.</p>
+      <p className="profile__note">
+        {IS_DEMO
+          ? "Demo data. No real payment is charged and no Instagram or YouTube data is fetched."
+          : "Amounts come from completed payments. CloutBoard does not verify that a listing is run by the creator, and no Instagram or YouTube data is fetched."}
+      </p>
 
       <BidModal creator={bidOpen ? asRanked : null} mode="all" onCancel={() => setBidOpen(false)} onConfirm={confirmBid} />
       <Toast message={toast} />
