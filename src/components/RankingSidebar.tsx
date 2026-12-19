@@ -34,7 +34,7 @@ export function RankingSidebar({ otherMode, refreshKey, onViewAll }: RankingSide
     };
   }, [otherMode, refreshKey]);
 
-  const title = otherMode === "today" ? "Today's chart" : "All-time chart";
+  const title = otherMode === "today" ? "Today's top" : "All-time top";
 
   return (
     <section className="panel" aria-labelledby="side-title">
@@ -49,7 +49,7 @@ export function RankingSidebar({ otherMode, refreshKey, onViewAll }: RankingSide
       {failed ? (
         <EmptyState compact title="This ranking is unavailable right now" />
       ) : items.length === 0 ? (
-        <EmptyState compact title={otherMode === "today" ? "Open water today" : "The chart is empty"} description="Be the first to take #1." />
+        <EmptyState compact title={otherMode === "today" ? "Today's #1 is open" : "The #1 spot is open"} description="Be the first to claim it." />
       ) : (
         <ol className="side-list">
           {items.map((c) => (

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import type { FormEvent } from "react";
 import type { Category, Platform, RankedCreator, RankMode } from "../types";
 import type { ClaimRequest } from "../contracts";
 import { CATEGORIES } from "../domain/categories";
 import { MIN_BID, MIN_OUTBID_INCREMENT } from "../domain/rules";
 import { IS_DEMO } from "../siteMode";
+import { formatCurrency } from "../utils/format";
 
 const PLATFORMS: Platform[] = ["YouTube", "Instagram"];
 
@@ -21,7 +23,8 @@ function parseAmount(text: string): number {
 }
 
 export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
-  const topValue = allCreators[0]?.value ?? 0;
+  const holder = allCreators[0] ?? null;
+  const topValue = holder?.value ?? 0;
   const [amountText, setAmountText] = useState(String(topValue + MIN_OUTBID_INCREMENT));
   const [handle, setHandle] = useState("");
   const [platform, setPlatform] = useState<Platform>("YouTube");
@@ -66,10 +69,20 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <p className="hero__eyebrow">Public ranking for Instagram &amp; YouTube creators</p>
+      <p className="hero__eyebrow">The public leaderboard for YouTube &amp; Instagram creators</p>
       <h1 id="hero-title" className="hero__title">
-        {mode === "today" ? "Take the top of today's chart for" : "Take the all-time top spot for"}
+        {mode === "today" ? "Be #1 today." : "Be #1 of all time."}
       </h1>
+      <p className="hero__holder">
+        {holder ? (
+          <>
+            Currently held by <Link to={`/c/${holder.id}`}>{holder.handle}</Link> at{" "}
+            <strong>{formatCurrency(holder.value)}</strong>.
+          </>
+        ) : (
+          "The top spot is open. Claim it first."
+        )}
+      </p>
 
       <div className="amount" role="group" aria-label="Amount to claim, in dollars">
         <button type="button" className="amount__btn" aria-label="Decrease amount by $1" onClick={() => step(-1)}>
@@ -144,7 +157,7 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
             </select>
           </label>
           <button type="submit" className="btn btn--primary" disabled={submitting}>
-            {submitting && !IS_DEMO ? "Opening checkout…" : "Raise my flag"}
+            {submitting && !IS_DEMO ? "Opening checkout…" : "Claim my spot"}
           </button>
         </div>
       </form>
@@ -155,7 +168,7 @@ export function ClaimHero({ mode, allCreators, onClaim }: ClaimHeroProps) {
         </p>
       ) : (
         <p className="hero__preview" aria-live="polite">
-          That amount puts your flag at <strong>#{previewRank}</strong> {period}.
+          That puts you at <strong>#{previewRank}</strong> {period}.
         </p>
       )}
     </section>

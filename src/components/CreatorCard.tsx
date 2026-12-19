@@ -13,7 +13,9 @@ interface CreatorCardProps {
 
 export function CreatorCard({ creator, flash, onOutbidClick }: CreatorCardProps) {
   const price = creator.value + MIN_OUTBID_INCREMENT;
-  const classes = ["row", creator.rank === 1 ? "is-top" : "", flash ? "is-flash" : ""].filter(Boolean).join(" ");
+  const classes = ["row", creator.rank === 1 ? "is-top" : creator.rank <= 3 ? `is-rank-${creator.rank}` : "", flash ? "is-flash" : ""]
+    .filter(Boolean)
+    .join(" ");
   return (
     <li className={classes}>
       <span className="row__rank">#{creator.rank}</span>
@@ -36,7 +38,7 @@ export function CreatorCard({ creator, flash, onOutbidClick }: CreatorCardProps)
           onClick={() => onOutbidClick(creator)}
           aria-label={`Outbid ${creator.handle} for ${formatCurrency(price)}`}
         >
-          outbid&nbsp;<span className="num">{formatCurrency(price)}</span>
+          Outbid&nbsp;<span className="num">{formatCurrency(price)}</span>
         </button>
       </div>
     </li>

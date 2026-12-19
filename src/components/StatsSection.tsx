@@ -33,7 +33,7 @@ export function StatsSection({ refreshKey, onReset }: StatsSectionProps) {
     <section className="stats" aria-labelledby="stats-title">
       <div className="stats__head">
         <h2 id="stats-title" className="section-title">
-          {IS_DEMO ? "Demo statistics" : "Tide report"}
+          {IS_DEMO ? "Demo statistics" : "By the numbers"}
         </h2>
         <p className="stats__note">
           {IS_DEMO
@@ -42,7 +42,7 @@ export function StatsSection({ refreshKey, onReset }: StatsSectionProps) {
         </p>
       </div>
       <div className="stat-grid">
-        <StatTile value={stats ? stats.creatorsListed.toLocaleString("en-US") : "–"} label="Flags raised" />
+        <StatTile value={stats ? stats.creatorsListed.toLocaleString("en-US") : "–"} label="Creators ranked" />
         <StatTile value={stats ? formatCurrency(stats.totalClaimed) : "–"} label={IS_DEMO ? "Total claimed (demo)" : "Total claimed"} />
         {(stats === null || stats.visitors !== null) && (
           <StatTile value={stats?.visitors != null ? stats.visitors.toLocaleString("en-US") : "–"} label={IS_DEMO ? "Visitors (demo)" : "Visitors"} />

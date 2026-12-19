@@ -20,15 +20,15 @@ export function Leaderboard({ creators, loading, mode, category, flashId, onOutb
     const inCategory = category !== "All";
     return (
       <EmptyState
-        title={inCategory ? `No ${category} flags yet` : mode === "today" ? "Open water today" : "The chart is empty"}
+        title={inCategory ? `No ${category} creators yet` : mode === "today" ? "Today's #1 is open" : "The #1 spot is open"}
         description={
           inCategory
-            ? `Be the first ${category} creator to take #1.`
-            : "No one has raised a flag yet. Be the first to take #1."
+            ? `Be the first ${category} creator on the board.`
+            : "Nobody has claimed it yet. It could be you."
         }
         action={
           <button type="button" className="btn btn--primary" onClick={onClaimClick}>
-            Take #1
+            Claim #1
           </button>
         }
       />

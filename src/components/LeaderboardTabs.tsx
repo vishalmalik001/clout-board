@@ -31,10 +31,10 @@ export function LeaderboardTabs({ mode, onChange }: LeaderboardTabsProps) {
       <p className="period__note">
         {mode === "today" ? (
           <>
-            New voyage in <span className="num">{countdown}</span> (midnight UTC)
+            Resets in <span className="num">{countdown}</span> (midnight UTC)
           </>
         ) : (
-          "Every payment ever made. This chart never resets."
+          "Every payment ever made. Never resets."
         )}
       </p>
     </div>

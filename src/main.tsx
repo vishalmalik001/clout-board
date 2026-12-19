@@ -3,10 +3,14 @@ import ReactDOM from "react-dom/client";
 import { App } from "./App";
 import "./styles/tokens.css";
 import "./styles/global.css";
-import "@fontsource/dela-gothic-one/latin-400.css";
-import "@fontsource/zen-kaku-gothic-new/latin-400.css";
-import "@fontsource/zen-kaku-gothic-new/latin-700.css";
-import "./styles/theme-voyage.css";
+import "@fontsource/unbounded/latin-600.css";
+import "@fontsource/unbounded/latin-700.css";
+import "@fontsource/unbounded/latin-800.css";
+import "@fontsource/manrope/latin-400.css";
+import "@fontsource/manrope/latin-600.css";
+import "@fontsource/manrope/latin-700.css";
+import "@fontsource/manrope/latin-800.css";
+import "./styles/theme-prestige.css";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {

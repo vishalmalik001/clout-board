@@ -10,7 +10,7 @@ function describe(entry: ActivityEntry) {
     case "claimed-top":
       return (
         <>
-          claimed <b>#1</b>
+          took <b>#1</b>
         </>
       );
     case "moved":
@@ -20,7 +20,7 @@ function describe(entry: ActivityEntry) {
         </>
       );
     case "entered":
-      return <>came aboard</>;
+      return <>joined the board</>;
   }
 }
 
@@ -49,13 +49,13 @@ export function ActivityFeed({ refreshKey }: { refreshKey: number }) {
     <section className="panel" aria-labelledby="activity-title">
       <div className="panel__head">
         <h2 id="activity-title" className="panel__title">
-          Ship's log
+          Live activity
         </h2>
       </div>
       {failed ? (
         <EmptyState compact title="Activity is unavailable right now" />
       ) : items.length === 0 ? (
-        <EmptyState compact title="The log is empty" description="New flags show up here." />
+        <EmptyState compact title="No activity yet" description="New claims appear here as soon as they are paid." />
       ) : (
         <ul className="feed">
           {items.map((a) => (
