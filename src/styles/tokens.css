@@ -1,0 +1,72 @@
+/*
+ * CloutBoard design tokens.
+ * Every colour, size, space and radius used by global.css comes from here.
+ * One accent colour carries all emphasis: the current leader, bids, the primary
+ * action and active states.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0e1013;
+  --surface: #15181d;
+  --surface-hover: #1a1e24;
+  --surface-active: #21262d;
+  --border: #252a32;
+  --border-strong: #363c47;
+
+  /* Text (all pass WCAG AA on --bg and --surface) */
+  --text-primary: #eceef2;
+  --text-secondary: #a4aab5;
+  --text-muted: #7d8493;
+
+  /* Accent: the single emphasis colour */
+  --accent: #f2b84b;
+  --accent-hover: #ffc965;
+  --accent-soft: rgba(242, 184, 75, 0.1);
+  --accent-border: rgba(242, 184, 75, 0.45);
+  --on-accent: #1a1303;
+
+  /* Status */
+  --success: #4cc38a;
+  --danger: #f0616d;
+  --danger-soft: rgba(240, 97, 109, 0.12);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --fs-display: clamp(2.75rem, 11vw, 4.5rem);
+  --fs-heading: 1.375rem;
+  --fs-title: 1.0625rem;
+  --fs-body: 0.9375rem;
+  --fs-small: 0.8125rem;
+  --fs-xs: 0.75rem;
+  --lh-tight: 1.15;
+  --lh-body: 1.5;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 72px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+
+  /* Layout */
+  --header-h: 56px;
+  --content-w: 1040px;
+  --z-header: 20;
+  --z-overlay: 40;
+  --z-toast: 60;
+}
